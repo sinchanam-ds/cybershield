@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield — Phishing, Digital Arrest &amp; Malicious App Platform</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .gauge-arc { transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease; }
+    mark.hl-danger { background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Top Navigation Bar -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-route="home" class="nav-link flex items-center gap-2.5 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.75 1.75L15 10.5"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-base sm:text-lg font-bold tracking-tight block leading-none">CyberShield</span>
+          <span class="text-[11px] text-slate-400 hidden sm:block">Threat Awareness &amp; Risk Platform</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Main navigation">
+        <button type="button" data-route="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition cursor-pointer">Home</button>
+        <button type="button" data-route="scanner" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition cursor-pointer">Risk Scanner</button>
+        <button type="button" data-route="awareness" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition cursor-pointer">Awareness Hub</button>
+        <button type="button" data-route="reports" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition cursor-pointer">Reports &amp; Data</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-route="scanner" class="nav-link hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition cursor-pointer">
+          Scan Now
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 cursor-pointer" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-slate-900 px-4 py-3 space-y-1">
+      <button type="button" data-route="home" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium cursor-pointer">Home</button>
+      <button type="button" data-route="scanner" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium cursor-pointer">Risk Scanner</button>
+      <button type="button" data-route="awareness" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium cursor-pointer">Awareness Hub</button>
+      <button type="button" data-route="reports" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium cursor-pointer">Reports &amp; Data</button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== PAGE 1: LANDING PAGE ==================== -->
+    <section id="page-home" class="page-view space-y-8">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-800">
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Dataset-Backed + Real-Time Heuristic Protection
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Spot Phishing, Digital Arrest Scams &amp; Malicious Apps Before You Click
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Paste any suspicious SMS, email, or link to get an instant 0–100 risk score. CyberShield checks known threat datasets first, then analyzes deceptive URLs and high-risk scam patterns with clear explanations.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" data-route="scanner" class="nav-link inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+              Launch Risk Scanner
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </button>
+            <button type="button" data-route="awareness" class="nav-link px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/15 transition cursor-pointer">
+              Explore Awareness Hub
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Threat Pillars -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg font-bold text-slate-900">Three Threats We Help You Detect</h2>
+          <span class="text-xs text-slate-500">Click any card to test a live example</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-orange-50 text-orange-700 text-xs font-bold">Phishing &amp; Deceptive URLs</span>
+              <h3 class="text-base font-bold text-slate-900">Fake Logins &amp; Prize Scams</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Detects lookalike domains, urgent OTP/KYC prompts, and known bad links from phishing URL and SMS spam datasets.</p>
+            </div>
+            <button type="button" data-sample-jump="phishing_sms" class="jump-sample-btn text-left text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              Test Phishing Sample &rarr;
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">Digital Arrest Scams</span>
+              <h3 class="text-base font-bold text-slate-900">Fake Police &amp; Warrant Threats</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Flags impersonation of CBI, Customs, or TRAI demanding Skype video interrogations, Aadhaar checks, or urgent transfers.</p>
+            </div>
+            <button type="button" data-sample-jump="digital_arrest" class="jump-sample-btn text-left text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              Test Digital Arrest Sample &rarr;
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">Malicious Applications</span>
+              <h3 class="text-base font-bold text-slate-900">Harmful APKs &amp; Screen-Share</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">Catches sideloaded <code class="text-xs bg-slate-100 px-1 rounded">.apk</code> download links, unknown-sources prompts, and remote-access tools like AnyDesk.</p>
+            </div>
+            <button type="button" data-sample-jump="malicious_app" class="jump-sample-btn text-left text-xs font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer">
+              Test Malicious App Sample &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How Scoring Works Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-base font-bold text-slate-900 mb-4">How the Risk Engine Evaluates Your Input</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Step 1: Dataset Lookup</p>
+            <p class="font-semibold text-slate-900 mt-1">Known Threat &amp; Safe Index</p>
+            <p class="text-xs text-slate-600 mt-1">Known dangerous URLs/spam score <strong>above 70</strong> immediately; known benign entries score <strong>0–5</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Step 2: Risk Algorithm</p>
+            <p class="font-semibold text-slate-900 mt-1">Keywords &amp; URL Heuristics</p>
+            <p class="text-xs text-slate-600 mt-1">Unseen inputs are scored into <strong>Danger (80+)</strong>, <strong>Intermediate (60–79)</strong>, or <strong>Safe (0–5)</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Step 3: Actionable Guidance</p>
+            <p class="font-semibold text-slate-900 mt-1">Highlighted Red Flags</p>
+            <p class="text-xs text-slate-600 mt-1">Shows exact matched keywords, explains why the score triggered, and gives next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: RISK SCANNER ==================== -->
+    <section id="page-scanner" class="page-view hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Risk Scanner</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Checks dataset first, then runs keyword &amp; URL heuristics for unseen inputs</p>
+        </div>
+        <span class="inline-flex items-center gap-2 text-xs text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Engine Ready
+        </span>
+      </div>
+
+      <!-- Input Scanner Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <label for="scanInput" class="block text-sm font-semibold text-slate-800 mb-2">
+          Paste suspected SMS, email text, or URL
+        </label>
+        <textarea
+          id="scanInput"
+          rows="4"
+          class="w-full rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          placeholder="Example: URGENT: Your Aadhaar is linked to a money laundering case. Join CBI Skype video call immediately or face digital arrest..."
+        ></textarea>
+
+        <!-- Sample Quick-Test Pills -->
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-slate-500">Try a sample:</span>
+          <button type="button" data-sample="digital_arrest" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition cursor-pointer">Digital Arrest Scam</button>
+          <button type="button" data-sample="malicious_app" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">Malicious APK Link</button>
+          <button type="button" data-sample="phishing_sms" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-orange-50 text-orange-800 border border-orange-200 hover:bg-orange-100 transition cursor-pointer">Phishing Text + URL</button>
+          <button type="button" data-sample="dataset_danger" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 transition cursor-pointer">Dataset Phishing URL</button>
+          <button type="button" data-sample="intermediate" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-yellow-50 text-yellow-800 border border-yellow-200 hover:bg-yellow-100 transition cursor-pointer">Intermediate / Suspicious</button>
+          <button type="button" data-sample="safe_msg" class="sample-btn text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer">Safe Message</button>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            id="analyzeBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+            </svg>
+            Analyze Risk
+          </button>
+          <button
+            id="clearBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition cursor-pointer"
+          >
+            Clear
+          </button>
+          <span id="validationMsg" class="text-xs text-rose-600 hidden">Please paste some text or a URL first.</span>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div id="resultSection" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Score Gauge Card -->
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col items-center justify-center text-center">
+          <div class="relative w-48 h-28 flex items-end justify-center">
+            <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round" />
+              <path id="gaugeArc" class="gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" />
+            </svg>
+            <div class="absolute bottom-1 flex flex-col items-center">
+              <span id="scoreValue" class="text-4xl font-extrabold text-slate-900">0</span>
+              <span class="text-xs font-medium text-slate-400">out of 100</span>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span id="tierBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Safe</span>
+            <span id="sourceBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">Algorithm</span>
+          </div>
+
+          <p id="categoryLabel" class="mt-2 text-xs font-semibold text-slate-600 uppercase tracking-wider">Category: Benign</p>
+        </div>
+
+        <!-- Explainability & Guidance Card -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">Scan Breakdown &amp; Why This Score?</h2>
+            <span id="ruleSummaryChip" class="text-xs font-medium text-slate-500">0 indicators</span>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <p class="text-xs font-semibold text-slate-500 mb-1">Analyzed Input (red flags highlighted)</p>
+            <p id="highlightedPreview" class="text-sm text-slate-800 break-words leading-relaxed"></p>
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold text-slate-500 mb-2">Detected Signals</p>
+            <ul id="reasonsList" class="space-y-1.5 text-sm text-slate-700"></ul>
+          </div>
+
+          <div id="safetyBox" class="rounded-xl p-4 border bg-emerald-50/70 border-emerald-200">
+            <p id="safetyTitle" class="text-sm font-bold text-emerald-900">What to Do Next</p>
+            <p id="safetyText" class="text-xs sm:text-sm text-emerald-800 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Recent Scans -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-slate-900">Recent Scans</h2>
+          <span id="historyCount" class="text-xs font-medium text-slate-500">0 scans</span>
+        </div>
+        <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-slate-600">
+          <p class="text-slate-400">Your scanned items will appear here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: AWARENESS HUB ==================== -->
+    <section id="page-awareness" class="page-view hidden space-y-6">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Cyber Threat Awareness Hub</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Learn how scams work, test your instincts, and know where to report</p>
+      </div>
+
+      <!-- Threat Tabs Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="text-base font-bold text-slate-900">Threat Playbooks</h2>
+          <div class="flex flex-wrap gap-1.5" role="tablist">
+            <button type="button" data-tab="phishing" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer">Phishing</button>
+            <button type="button" data-tab="digital_arrest" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Digital Arrest</button>
+            <button type="button" data-tab="malicious_apps" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Malicious Apps</button>
+          </div>
+        </div>
+        <div id="tabContent" class="text-sm text-slate-700 space-y-2"></div>
+      </div>
+
+      <!-- Interactive Spot-the-Scam Quiz -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Quick Check: Spot the Scam</h2>
+            <p class="text-xs text-slate-500">Tap whether each real-world scenario is Safe or a Scam</p>
+          </div>
+          <span id="quizScore" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">Score: 0 / 3</span>
+        </div>
+        <div id="quizContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- Official Reporting Card -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold">Targeted by a Scam? Report Immediately</h2>
+          <p class="text-xs sm:text-sm text-slate-300">Dial <strong>1930</strong> (National Cyber Crime Helpline) or file an online report at <strong>cybercrime.gov.in</strong>.</p>
+        </div>
+        <button type="button" data-route="scanner" class="nav-link px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer">
+          Scan a Message Now
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: REPORTS & DATA ==================== -->
+    <section id="page-reports" class="page-view hidden space-y-6">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Reports &amp; Dataset Insights</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Live session scan statistics and underlying training dataset coverage</p>
+      </div>
+
+      <!-- Session Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Total Scans</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-rose-600">Danger Flagged</p>
+          <p id="statDanger" class="text-2xl font-extrabold text-rose-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-amber-700">Intermediate</p>
+          <p id="statIntermediate" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm">
+          <p class="text-xs font-medium text-emerald-700">Safe Verified</p>
+          <p id="statSafe" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Dataset Coverage Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Project Dataset Coverage</h2>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500">
+              <th class="py-2 pr-4 font-semibold">Dataset File</th>
+              <th class="py-2 pr-4 font-semibold">Total Records</th>
+              <th class="py-2 pr-4 font-semibold">Labels</th>
+              <th class="py-2 font-semibold">Role in CyberShield</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">spam.csv</td>
+              <td class="py-2.5 pr-4">5,572</td>
+              <td class="py-2.5 pr-4">ham (4,825), spam (747)</td>
+              <td class="py-2.5">SMS spam lookup &amp; urgency keyword extraction</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">phishing_site_urls.csv</td>
+              <td class="py-2.5 pr-4">549,346</td>
+              <td class="py-2.5 pr-4">good (392,924), bad (156,422)</td>
+              <td class="py-2.5">Phishing URL lookup &amp; domain pattern rules</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">malicious_phish.csv</td>
+              <td class="py-2.5 pr-4">651,191</td>
+              <td class="py-2.5 pr-4">benign, defacement, phishing, malware</td>
+              <td class="py-2.5">Multi-class URL lookup &amp; malware/phishing tokens</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-semibold">CEAS_08.csv</td>
+              <td class="py-2.5 pr-4">&gt; 45 MiB</td>
+              <td class="py-2.5 pr-4">phishing / legitimate email</td>
+              <td class="py-2.5">Email phishing patterns (supplemented by keyword engine)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Full Session Scan Log -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-bold text-slate-900">Session Scan Log</h2>
+          <span class="text-xs text-slate-500">Click any entry to inspect in Scanner</span>
+        </div>
+        <div id="fullReportList" class="space-y-2 text-xs text-slate-700">
+          <p class="text-slate-400">No scans recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>CyberShield — Cyber Security Awareness Platform</span>
+      <span>Covering Phishing, Digital Arrest Scams &amp; Malicious Applications</span>
+    </div>
+  </footer>
+
+  <script>
+    const DATASET = {"danger_urls": [{"u": "br-icloud.com.br", "t": "phishing"}, {"u": "http://www.garage-pirenne.be/index.php?option=com_content&view=article&id=70&vsig70_0=15", "t": "defacement"}, {"u": "http://www.pashminaonline.com/pure-pashminas", "t": "defacement"}, {"u": "http://www.ikenmijnkunst.nl/index.php/exposities/exposities-2006", "t": "defacement"}, {"u": "http://www.lebensmittel-ueberwachung.de/index.php/aktuelles.1", "t": "defacement"}, {"u": "http://www.szabadmunkaero.hu/cimoldal.html?start=12", "t": "defacement"}, {"u": "http://larcadelcarnevale.com/catalogo/palloncini", "t": "defacement"}, {"u": "http://www.vnic.co/khach-hang.html", "t": "defacement"}, {"u": "signin.eby.de.zukruygxctzmmqi.civpro.co.za", "t": "phishing"}, {"u": "http://www.marketingbyinternet.com/mo/e56508df639f6ce7d55c81ee3fcd5ba8/", "t": "phishing"}, {"u": "http://www.824555.com/app/member/sportoption.php?uid=guest&langx=gb", "t": "malware"}, {"u": "http://www.raci.it/component/user/reset.html", "t": "defacement"}, {"u": "https://docs.google.com/spreadsheet/viewform?formkey=dgg2z1lcuhlsdjlltvnruw50tfizske6mq", "t": "phishing"}, {"u": "http://earth-sure.com/industrial-tech/everlast-impact-resistant-dumpster-enclosure", "t": "defacement"}, {"u": "http://www.kingsmillshotel.com/spring/mothers-day", "t": "defacement"}, {"u": "http://www.approvi.com.br/ck.htm", "t": "defacement"}, {"u": "http://www.juventudelirica.com.br/index.html", "t": "defacement"}, {"u": "http://www.myenrg.com/southwest/9-texas", "t": "defacement"}, {"u": "http://www.musimagen.com/lista_socios.php?letra=\\303%91", "t": "defacement"}, {"u": "retajconsultancy.com", "t": "phishing"}, {"u": "http://www.pn-wuppertal.de/links/2-linkseite/5-httpwwwkrebshilfede", "t": "defacement"}, {"u": "http://asociacionkaribu.org/index.php/servicios/centro-jambo", "t": "defacement"}, {"u": "http://www.parafiapiaski.pl/index.php?option=com_user&view=remind", "t": "defacement"}, {"u": "alexpay2.beget.tech", "t": "phishing"}, {"u": "http://www.artedesignsas.it/catalogo.html?page=shop.browse&category_id=14", "t": "defacement"}, {"u": "http://www.viamanaus.com.br/index.php?option=com_wrapper&view=wrapper&itemid=297", "t": "defacement"}, {"u": "http://www.protect-effect.nl/diensten/62-telefonie", "t": "defacement"}, {"u": "http://www.gst-ukraine.com.ua/ukraine/tours/2754-arboretum-alexandria-sofiyivka", "t": "defacement"}, {"u": "facebook.unitedcolleges.net", "t": "phishing"}, {"u": "http://www.bg-ricevimenti.it/index.php/location/osteria-del-molo.html?fontstyle=f-smaller", "t": "defacement"}, {"u": "http://9779.info/%e5%84%bf%e7%ab%a5%e7%ab%8b%e4%bd%93%e7%ba%b8%e8%b4%b4%e7%94%bb/", "t": "malware"}, {"u": "http://www.boeuf-soufflenheim.com/de.feed?type=rss", "t": "defacement"}, {"u": "halkbankparaf-para.com", "t": "phishing"}, {"u": "http://www.aba-diagnostic.com/espace-prive/reset.html", "t": "defacement"}, {"u": "http://www.paoarapanui.cl/index.php?option=com_contact&view=contact&id=1&itemid=6", "t": "defacement"}, {"u": "http://www.designeremdoces.com/components/com_contact/ggdrives/", "t": "phishing"}, {"u": "http://www.tiendagnulinux.com.ar/calcomanias-en-vinilo?page=shop.browse&category_id=52", "t": "defacement"}, {"u": "http://chelurao.ru/index.php?option=com_content&view=article&id=9&itemid=10&lang=ru", "t": "defacement"}, {"u": "http://9779.info/%e6%a0%91%e5%8f%b6%e7%b2%98%e8%b4%b4%e7%94%bb/", "t": "malware"}, {"u": "roverslands.net", "t": "phishing"}, {"u": "http://www.vanoorschotkranen.nl/hoogwerker/hoogwerkers.pdf", "t": "defacement"}, {"u": "corporacionrossenditotours.com", "t": "phishing"}, {"u": "http://www.clinicatecma.es/index.php/densiometria", "t": "defacement"}, {"u": "http://drive-google-com.fanalav.com/6a7ec96d6a4b8b887e9f9ace81b40a99/", "t": "phishing"}, {"u": "http://www.perthshire-caravans.co.uk/stock-list/caravans/706-elddis-odyssey-540", "t": "defacement"}, {"u": "http://rendeck.com/index.php/nl/vacatures/table/9/0/index.html?resetfilters=0", "t": "defacement"}, {"u": "detkreimeier-fotografie.de", "t": "phishing"}, {"u": "http://listovka.info/xmap.html", "t": "defacement"}, {"u": "http://www.versverwerktegroenten.nl/bruine-bonen.html", "t": "defacement"}, {"u": "info-pages.000webhostapp.com", "t": "phishing"}, {"u": "myptccash.com", "t": "phishing"}, {"u": "http://ecoledecoiffurecarolinelaprise.com/formations/pose-ongles/108.html", "t": "defacement"}, {"u": "http://chinacxyy.com/piccodejs-000.asp?lm2=191&x=3&y=2&w=90&h=63&open=1&n=10&tj=0", "t": "malware"}, {"u": "http://9779.info/%e6%8a%98%e7%ba%b8%e6%89%87%e5%ad%90%e6%8b%bc%e8%b4%b4%e7%94%bb/", "t": "malware"}, {"u": "citiprepaid-salarysea-at.tk", "t": "phishing"}, {"u": "http://www.smc-images.co.uk/images/index_hvoda_2311_10.html", "t": "phishing"}, {"u": "http://www.musimagen.com/lista_socios.php?pagina=15&letra=", "t": "defacement"}, {"u": "http://sexshop-bg.biz/products?page=shop.browse&category_id=276", "t": "defacement"}, {"u": "http://fischereiverein.org/bildergalerie/category/45-faenge-oktober-2010", "t": "defacement"}, {"u": "http://www.expatsalon.ru/index.php/2009-03-04-07-22-09/category/7-.html?start=20", "t": "defacement"}, {"u": "http://apoiojur.com.br/index.php?%2ftable%2fadministrativo%2f", "t": "defacement"}, {"u": "http://www.steffen-lemme.de/contact/berliner-buero/besuch-in-berlin", "t": "defacement"}, {"u": "http://djsipke.nl/foto-album/1-cafedeknyp/detail/74-104.html?tmpl=component", "t": "defacement"}, {"u": "http://www.harley-davidson-dijon.com/component/adsmanager/1-/737-", "t": "defacement"}, {"u": "http://www.annamodlo.com.ua/index.html", "t": "defacement"}, {"u": "http://www.aquamarinadivingtenerife.com/en/sites-of-interest.html", "t": "defacement"}, {"u": "http://www.sidecocarrelli.it/x.txt", "t": "defacement"}, {"u": "http://www.metalsul.ind.br/site/index.php?option=com_morfeoshow&itemid=", "t": "defacement"}, {"u": "http://portal.dddgaming.com/docs/rules/15022/cn/game_cn.html?amlumjaxnq%3d%3d", "t": "malware"}, {"u": "http://szgs.ru/information-for-you/interesting-articles/13-2008-08-04-06-37-10.html", "t": "defacement"}, {"u": "http://9779.info/%e7%ae%80%e5%8d%95%e6%8a%98%e7%ba%b8%e7%b2%98%e8%b4%b4%e7%94%bb/", "t": "malware"}, {"u": "appieid-enable.com", "t": "phishing"}, {"u": "autopostoajax.com.br", "t": "phishing"}, {"u": "http://www.ekino-neureut.de/index.php?option=com_content&view=article&id=15&itemid=15", "t": "defacement"}, {"u": "http://www.rockabilly.it/gruppi/52-four-stars.html", "t": "defacement"}, {"u": "http://www.rathgaelgym.org/squads/mag.1", "t": "defacement"}, {"u": "http://apoiojur.com.br/index.php?%2fnoticias%2fnoticias.html", "t": "defacement"}, {"u": "http://www.graz4u.at/de/produkte/187-high-level-e-mail-security.html", "t": "defacement"}, {"u": "http://www.richpictures.co.uk/home/viewpost/232", "t": "defacement"}, {"u": "http://9779.info/%e5%b9%bc%e5%84%bf%e7%b2%bd%e5%8f%b6%e8%b4%b4%e7%94%bb/", "t": "malware"}, {"u": "muhanovabeauty.ru", "t": "phishing"}, {"u": "http://spplodz.nazwa.pl/archiwum/2006_08b.php", "t": "defacement"}, {"u": "http://www.besztercekk.hu/index.php?option=com_lr&view=stadium&id=1&itemid=162", "t": "defacement"}, {"u": "http://www.manganellipalace.it/de/willkommen-bei.html", "t": "defacement"}, {"u": "rcarpe95.beget.tech", "t": "phishing"}, {"u": "http://www.kommunalbit.de/index.php?option=com_content&view=section&id=5&itemid=14", "t": "defacement"}, {"u": "http://fb.com.accounts.login.userid.343441.fbsbk.com/", "t": "phishing"}, {"u": "http://www.smos.cn/case.asp?id=14", "t": "defacement"}, {"u": "http://www.nissad.com/nissad-contact.html", "t": "defacement"}, {"u": "http://www.whitminsterinn.co.uk/specialevents/calendar-day/03/01/2013", "t": "defacement"}, {"u": "titaniumcorporate.co.za", "t": "phishing"}, {"u": "http://grasslandhotel.com.vn/index.php/component/djcatalog2/items/6-services", "t": "malware"}, {"u": "http://www.dolcevino.it/index.php?option=com_contact&view=contact&id=3&itemid=111", "t": "defacement"}, {"u": "http://danielfabri.com.ar/mapa-del-sitio/index.html", "t": "defacement"}, {"u": "http://bjgdhm.com/cn/product.asp?id_code=0007", "t": "defacement"}, {"u": "http://rendeck.com/index.php/en/services/consultancy/joint-technology-selection", "t": "defacement"}, {"u": "sydsarthaus.com", "t": "phishing"}, {"u": "afugowe.com", "t": "phishing"}, {"u": "http://www.identcode.cz/cs/laserove-snimace-stacionarni.php", "t": "defacement"}, {"u": "http://9779.info/%e6%af%9b%e7%ba%bf%e8%b4%b4%e7%94%bb%20%e5%9c%ba%e6%99%af%e5%9b%be/", "t": "malware"}, {"u": "trtsport.cz", "t": "malware"}, {"u": "http://style.org.hc360.com/css/detail/mysite/siteconfig/pro_control.css", "t": "malware"}, {"u": "ammmmazonm.temp.swtest.ru", "t": "phishing"}, {"u": "http://www.cannonvaleautopro.com.au/tools.html", "t": "defacement"}, {"u": "http://pastehtml.com/view/b2i243gkw.html", "t": "phishing"}, {"u": "http://9779.info/%e6%89%8b%e5%b7%a5%e6%b2%be%e8%b4%b4%e7%94%bb%e5%9b%be%e7%89%87/", "t": "malware"}, {"u": "http://www.latablepaysanne.fr/index.php?option=com_content&view=frontpage&itemid=12", "t": "defacement"}, {"u": "http://www.lescoulissesdetanger.com/galeriesmusees", "t": "defacement"}, {"u": "http://annviviskennel.net/index.php?option=com_content&view=article&id=56&itemid=79", "t": "defacement"}, {"u": "info-online-account.net", "t": "phishing"}, {"u": "http://www.dtcbv.nl/component/virtuemart/index.html?page=shop.browse&category_id=71", "t": "defacement"}, {"u": "microencapsulation.readmyweather.com", "t": "malware"}, {"u": "http://www.ondrejov.cz/programy/uzavrena-skupina", "t": "defacement"}, {"u": "http://engine32truck16.com/component/content/article/87-anacostia-house.html", "t": "defacement"}, {"u": "http://onlineigri.net/all-games/igri-s-koli", "t": "defacement"}, {"u": "http://www.vilagnomad.com/tables/payday-loans-direct-lenders-only.php", "t": "malware"}, {"u": "http://svadebny.com/x.txt", "t": "defacement"}, {"u": "http://www.ksra.ca/form/use/verify/form1.html", "t": "phishing"}, {"u": "http://www.ijsbaanapeldoorn.nl/fotos-videos.html?vsig4_0=18&vsig4_1=2", "t": "defacement"}, {"u": "http://sfhhz.com/channels/138.html", "t": "defacement"}, {"u": "http://www.tvsk.com.au/index.php", "t": "defacement"}, {"u": "http://www.nabu-gaildorf.de/index.php?option=com_search&itemid=5", "t": "defacement"}, {"u": "http://zshsq.com/news/html/index.html?429.html", "t": "defacement"}, {"u": "http://www.sanpedrolee.com.ar/index.php?option=com_content&view=article&id=49&itemid=70", "t": "defacement"}, {"u": "http://www.beriva.lt/index.html?di=akcijos&r=1&iid=602416", "t": "defacement"}, {"u": "http://apoiojur.com.br/index.php", "t": "defacement"}, {"u": "http://dienlanhvn.com/index.php/lien-h.html", "t": "defacement"}, {"u": "http://www.nephotography.com.au/galleries/index.php?do=registry", "t": "defacement"}, {"u": "http://jcmt.nl/en/sitemap", "t": "defacement"}, {"u": "http://www.tochnogopvakantie.nl/reizen/nederland/nederland/kort+(tot+1+week).html", "t": "defacement"}, {"u": "xo3fhvm5lcvzy92q.download", "t": "malware"}, {"u": "nihahaw5.beget.tech", "t": "phishing"}, {"u": "http://www.hjlaw.biz/index.php?option=com_user&view=remind", "t": "defacement"}, {"u": "waterviewdistillery.com", "t": "phishing"}, {"u": "http://www.wxlottery.com/news/201212/285590.html", "t": "defacement"}, {"u": "http://www.alorenademalaga.com/index.php/denominacion-de-origen/objetivos", "t": "defacement"}, {"u": "prodenk-sanierung.de", "t": "phishing"}, {"u": "http://www.wu8188.com/cl/tpl/five-star/ver1/css/five-star.css?v=ver15.32", "t": "malware"}, {"u": "http://www.djemanshy.md/photo/category/9.html", "t": "defacement"}, {"u": "http://www.hhp.fi/index.php?option=com_rsgallery2&page=slideshow&gid=6", "t": "defacement"}, {"u": "http://applicationforschengenvisa.com/index.php", "t": "defacement"}, {"u": "smarticullties.com", "t": "phishing"}, {"u": "http://djsipke.nl/foto-album/6-sint-nykstermerke/detail/327-img1694.html?tmpl=component", "t": "defacement"}, {"u": "http://www.bishopstrings.com/violin-bows/ยฃ300-ยฃ1500/index.html", "t": "defacement"}, {"u": "checkstorenow.ml", "t": "phishing"}, {"u": "diego-fc.com", "t": "phishing"}, {"u": "idservicetelsmsmmssfr.000webhostapp.com", "t": "phishing"}, {"u": "http://www.ghostwriting.de/rueckruf", "t": "defacement"}, {"u": "bursakombiservisi.web.tr", "t": "phishing"}, {"u": "http://www.lappiramis.hu/wordpress/wp-content/themes/twentyeleven/inc/images/index.htm", "t": "phishing"}], "safe_urls": ["mp3raid.com/music/krizz_kaliko.html", "bopsecrets.org/rexroth/cr/1.htm", "espn.go.com/nba/player/_/id/3457/brandon-rush", "yourbittorrent.com/?q=anthony-hamilton-soulife", "allmusic.com/album/crazy-from-the-heat-r16990", "myspace.com/video/vid/30602581", "quickfacts.census.gov/qfd/maps/iowa_map.html", "nugget.ca/articledisplay.aspx?archive=true&e=1160966", "uk.linkedin.com/pub/steve-rubenstein/8/718/755", "baseball-reference.com/players/h/harrige01.shtml", "192.com/atoz/people/oakley/patrick/", "escholarship.org/uc/item/5xt4952c", "songfacts.com/detail.php?id=13410", "casamanana.org/education/blba/", "en.wikipedia.org/wiki/north_dakota", "perfectpeople.net/celebrity-star/6920/gidget-gein.htm", "media.caltech.edu/press_releases/13186", "wikiobits.com/obits/tonyproudfoot", "movies.yahoo.com/shop?d=hv&cf=info&id=1800340831", "cyndislist.com/us/pa/counties", "psychology.wikia.com/wiki/phonemes", "info.centriq.com/content/fivereasons", "infinitysw.com/", "strawberrycreekgardens.com/", "spoke.com/dir/p/desantis/nick", "wordsmith.org/words/pignus.html", "almanac.logos.com/denominations", "gaming.wikia.com/wiki/backbreaker_(video_game)", "ceu.hu/", "linkedin.com/pub/george-cleveland/7/80a/599", "sunshinemills.com/", "ctv.ca/generic/webspecials/sponsorship_scandal/", "veoox.com/tags/game.html", "chuckwalkertrio.blogspot.com/", "aerosolesshoes.org/", "recipelink.com/msgbrd/board_14/2007/dec/29094.html", "ideas.repec.org/f/pma235.html", "peopleaz.org/firstname/fowlkes/6", "orensamtraktrip.wordpress.com/", "alexa.com/whatshot?q=james+arness", "jpopasia.com/group/arashi/discography/", "kitsapsun.com/photos/2011/feb/25/177999/", "broadwaystars.com/classic/?source=www.playbill.com", "youtube.com/watch?v=mwpopq1spju", "mccall-idchamber.org/", "friars.com/sports/m-baskbl/archive/prov-m-baskbl-2003.html", "pipl.com/directory/name/whissell/180", "spokeo.com/john+collet", "duckduckgo.com/1/c/roman_catholic_cathedrals_in_canada", "en.wikipedia.org/wiki/lloyd_bacon", "ciajfk.com/harold.html", "linkedin.com/pub/charles-gariepy/2/642/28", "eyeappealoptometry.com/", "brophygen.com/", "icehockey.wikia.com/wiki/dan_blackburn", "stewstew.com/", "livingharvest.com/products/ice-cream-bars", "parsippanysoccerclub.org/", "btscene.eu/verified-search/torrent/franco+piersanti/", "signature-editions.com/", "en.wikipedia.org/wiki/blessed_by_a_broken_heart", "national.ca/bold-thinking/national-publications.aspx", "metroactive.com/papers/metro/01.29.98/idiotflesh-9804.html", "msn.foxsports.com/nhl/player/yann-sauve/720461", "hallmark.businessgreetings.com/", "musicstack.com/records-cds/toni+tony+tone", "nudecelebsnow.com/tags/1/victoria+justus.htm", "facebook.com/people/yui-takeshita/100001611015714", "padmapper.com/search/apartments/quebec/montreal-est/", "mrskin.com/christina-ricci-nude-c868.html", "lip-service.com/webzine/tag/post-apocalyptic-fashion/", "linkedin.com/pub/dir/elizabeth/scarborough", "cqgcr.ca/ang/producer01.php", "startrekcostumes.net/", "en.wikipedia.org/wiki/neil_curtis", "music.carowinds.com/", "newjersey.craigslist.org/", "youtube.com/watch?v=k_-bsye-y08", "myspace.com/jking909", "movies.msn.com/celebrities/celebrity/george-'gabby'-hayes/", "idlebrain.com/news/functions/engagement-brahmini.html", "perezhilton.com/category/william-shatner/", "fsnaindia.com/", "en.wikipedia.org/wiki/kenji_nojima", "greenparty.ca/campaign/24048", "192.com/atoz/people/gerrard/steven/", "users6.nofeehost.com/aldenh/493.html", "facebook.com/opalhilldrive", "scottss.com/", "manta.com/ic/mt6fkz0/ca/residence-sault-au-recollet", "forum.exscn.net/archive/index.php/t-10778.html?pda=1", "maxlapointe.com/?p=141", "ca.ratemyteachers.com/louise-trichet/106184-s", "cardomain.com/ride/2424103/2006-pontiac-gto", "apps.facebook.com/ilike/artist/les+respectables", "cbssports.com/nba/players/playerpage/20626/paul-pierce", "home.comcast.net/~jcage89/350z/navbox/index.htm", "margaritawill.com/hotdogs/", "pipl.com/directory/name/pallas/tony", "youtube.com/watch?v=emy1ft3pqh8"], "spam_samples": ["Free entry in 2 a wkly comp to win FA Cup final tkts 21st May 2005. Text FA to 87121 to receive entry question(std txt rate)T&C's apply 08452810075over18's", "FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for it still? Tb ok! XxX std chgs to send, �1.50 to rcv", "WINNER!! As a valued network customer you have been selected to receivea �900 prize reward! To claim call 09061701461. Claim code KL341. Valid 12 hours only.", "Had your mobile 11 months or more? U R entitled to Update to the latest colour mobiles with camera for Free! Call The Mobile Update Co FREE on 08002986030", "SIX chances to win CASH! From 100 to 20,000 pounds txt> CSH11 and send to 87575. Cost 150p/day, 6days, 16+ TsandCs apply Reply HL 4 info", "URGENT! You have won a 1 week FREE membership in our �100,000 Prize Jackpot! Txt the word: CLAIM to No: 81010 T&C www.dbuk.net LCCLTD POBOX 4403LDNW1A7RW18", "XXXMobileMovieClub: To use your credit, click the WAP link in the next txt message or click here>> http://wap. xxxmobilemovieclub.com?n=QJKGIGHJJGCBL", "England v Macedonia - dont miss the goals/team news. Txt ur national team to 87077 eg ENGLAND to 87077 Try:WALES, SCOTLAND 4txt/̼1.20 POBOXox36504W45WQ 16+", "Thanks for your subscription to Ringtone UK your mobile will be charged �5/month Please confirm by replying YES or NO. If you reply NO you will not be charged", "07732584351 - Rodger Burns - MSG = We tried to call you re your reply to our sms for a free nokia mobile + free camcorder. Please call now 08000930705 for delivery tomorrow", "SMS. ac Sptv: The New Jersey Devils and the Detroit Red Wings play Ice Hockey. Correct or Incorrect? End? Reply END SPTV", "Congrats! 1 year special cinema pass for 2 is yours. call 09061209465 now! C Suprman V, Matrix3, StarWars3, etc all 4 FREE! bx420-ip4-5we. 150pm. Dont miss out!", "As a valued customer, I am pleased to advise you that following recent review of your Mob No. you are awarded with a �1500 Bonus Prize, call 09066364589", "Urgent UR awarded a complimentary trip to EuroDisinc Trav, Aco&Entry41 Or �1000. To claim txt DIS to 87121 18+6*�1.50(moreFrmMob. ShrAcomOrSglSuplt)10, LS1 3AJ", "Did you hear about the new \\Divorce Barbie\\\"? It comes with all of Ken's stuff!\"", "Please call our customer service representative on 0800 169 6031 between 10am-9pm as you have WON a guaranteed �1000 cash or �5000 prize!", "Your free ringtone is waiting to be collected. Simply text the password \\MIX\\\" to 85069 to verify. Get Usher and Britney. FML", "GENT! We are trying to contact you. Last weekends draw shows that you won a �1000 prize GUARANTEED. Call 09064012160. Claim Code K52. Valid 12hrs only. 150ppm", "You are a winner U have been specially selected 2 receive �1000 or a 4* holiday (flights inc) speak to a live operator 2 claim 0871277810910p/min (18+)", "PRIVATE! Your 2004 Account Statement for 07742676969 shows 786 unredeemed Bonus Points. To claim call 08719180248 Identifier Code: 45239 Expires", "URGENT! Your Mobile No. was awarded �2000 Bonus Caller Prize on 5/9/03 This is our final try to contact U! Call from Landline 09064019788 BOX42WR29C, 150PPM", "Todays Voda numbers ending 7548 are selected to receive a $350 award. If you have a match please call 08712300220 quoting claim code 4041 standard rates app", "Sunshine Quiz Wkly Q! Win a top Sony DVD player if u know which country the Algarve is in? Txt ansr to 82277. �1.50 SP:Tyrone", "Want 2 get laid tonight? Want real Dogging locations sent direct 2 ur mob? Join the UK's largest Dogging Network bt Txting GRAVEL to 69888! Nt. ec2a. 31p.msg@150p", "You'll not rcv any more msgs from the chat svc. For FREE Hardcore services text GO to: 69988 If u get nothing u must Age Verify with yr network & try again", "FreeMsg Why haven't you replied to my text? I'm Randy, sexy, female and live local. Luv to hear from u. Netcollex Ltd 08700621170150p per msg reply Stop to end", "Customer service annoncement. You have a New Years delivery waiting for you. Please call 07046744435 now to arrange delivery", "You are a winner U have been specially selected 2 receive �1000 cash or a 4* holiday (flights inc) speak to a live operator 2 claim 0871277810810", "-PLS STOP bootydelious (32/F) is inviting you to be her friend. Reply YES-434 or NO-434 See her: www.SMS.ac/u/bootydelious STOP? Send STOP FRND to 62468", "BangBabes Ur order is on the way. U SHOULD receive a Service Msg 2 download UR content. If U do not, GoTo wap. bangb. tv on UR mobile internet/service menu", "URGENT! We are trying to contact you. Last weekends draw shows that you have won a �900 prize GUARANTEED. Call 09061701939. Claim code S89. Valid 12hrs only", "Please call our customer service representative on FREEPHONE 0808 145 4742 between 9am-11pm as you have WON a guaranteed �1000 cash or �5000 prize!", "Are you unique enough? Find out from 30th August. www.areyouunique.co.uk", "500 New Mobiles from 2004, MUST GO! Txt: NOKIA to No: 89545 & collect yours today!From ONLY �1 www.4-tc.biz 2optout 087187262701.50gbp/mtmsg18", "Will u meet ur dream partner soon? Is ur career off 2 a flyng start? 2 find out free, txt HORO followed by ur star sign, e. g. HORO ARIES", "Text & meet someone sexy today. U can find a date or even flirt its up to U. Join 4 just 10p. REPLY with NAME & AGE eg Sam 25. 18 -msg recd@thirtyeight pence", "U 447801259231 have a secret admirer who is looking 2 make contact with U-find out who they R*reveal who thinks UR so special-call on 09058094597", "Congratulations ur awarded 500 of CD vouchers or 125gift guaranteed & Free entry 2 100 wkly draw txt MUSIC to 87066 TnCs www.Ldew.com1win150ppmx3age16", "We tried to contact you re your reply to our offer of a Video Handset? 750 anytime networks mins? UNLIMITED TEXT? Camcorder? Reply or call 08000930705 NOW", "Hey I am really horny want to chat or see me naked text hot to 69698 text charged at 150pm to unsubscribe text stop 69698"], "ham_samples": ["Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there got amore wat...", "Ok lar... Joking wif u oni...", "U dun say so early hor... U c already then say...", "Nah I don't think he goes to usf, he lives around here though", "Even my brother is not like to speak with me. They treat me like aids patent.", "As per your request 'Melle Melle (Oru Minnaminunginte Nurungu Vettam)' has been set as your callertune for all Callers. Press *9 to copy your friends Callertune", "I'm gonna be home soon and i don't want to talk about this stuff anymore tonight, k? I've cried enough today.", "I've been searching for the right words to thank you for this breather. I promise i wont take your help for granted and will fulfil my promise. You have been wonderful and a blessing at all times.", "I HAVE A DATE ON SUNDAY WITH WILL!!", "Oh k...i'm watching here:)", "Eh u remember how 2 spell his name... Yes i did. He v naughty make until i v wet.", "Fine if that��s the way u feel. That��s the way its gota b", "Is that seriously how you spell his name?", "I���m going to try for 2 months ha ha only joking", "So �_ pay first lar... Then when is da stock comin...", "Aft i finish my lunch then i go str down lor. Ard 3 smth lor. U finish ur lunch already?", "Ffffffffff. Alright no way I can meet up with you sooner?", "Just forced myself to eat a slice. I'm really not hungry tho. This sucks. Mark is getting worried. He knows I'm sick when I turn down pizza. Lol", "Lol your always so convincing.", "Did you catch the bus ? Are you frying an egg ? Did you make a tea? Are you eating your mom's left over dinner ? Do you feel my Love ?", "I'm back &amp; we're packing the car now, I'll let you know if there's room", "Ahhh. Work. I vaguely remember that! What does it feel like? Lol", "Wait that's still not all that clear, were you not sure about me being sarcastic or that that's why x doesn't want to live with us", "Yeah he got in at 2 and was v apologetic. n had fallen out and she was actin like spoilt child and he got caught up in that. Till 2! But we won't go there! Not doing too badly cheers. You?", "K tell me anything about you."]};
+
+    const SAMPLES = {
+      digital_arrest: "URGENT NOTICE: Your Aadhaar and mobile number are linked to a money laundering parcel seized by Customs & CBI. Join a Skype video call immediately for interrogation or an arrest warrant will be issued.",
+      malicious_app: "Your KYC is pending! Download and install SBI-Update.apk from http://bit.ly/sbi-kyc-update and enable unknown sources, or install AnyDesk for quick verification.",
+      phishing_sms: "Congratulations! You have won a guaranteed cash prize of $5000. Claim now and verify your bank account login at http://secure-login-verify.xyz/paypal/update",
+      dataset_danger: "br-icloud.com.br",
+      intermediate: "Dear customer, please review your recent account update and reply with your contact details to confirm your service request.",
+      safe_msg: "Hi, are we still meeting at 4 PM today near the library for our project review?"
+    };
+
+    const DIGITAL_ARREST_KEYWORDS = [
+      "digital arrest", "arrest warrant", "cbi", "enforcement directorate", "ncb", "customs", "cyber crime",
+      "money laundering", "narcotics", "aadhaar", "trai", "skype", "video call",
+      "interrogation", "legal action", "freeze account", "immediate transfer", "seized",
+      "police station", "court notice", "fedex", "dhl parcel", "rbi verification"
+    ];
+
+    const MALICIOUS_APP_KEYWORDS = [
+      ".apk", "install apk", "download app", "unknown sources", "sideload", "anydesk",
+      "teamviewer", "quicksupport", "rustdesk", "screen share", "mod apk", "cracked",
+      "remote access", "apk download"
+    ];
+
+    const PHISHING_KEYWORDS = [
+      "urgent", "verify", "account", "suspended", "claim", "prize", "won", "cash",
+      "free", "guaranteed", "otp", "password", "pin", "cvv", "kyc", "refund",
+      "click here", "login", "update", "confirm", "expire", "immediately",
+      "limited time", "reward", "lottery", "bank", "paypal", "appleid", "webhostapp",
+      "pastehtml", "customer", "call", "txt", "reply", "service", "contact"
+    ];
+
+    const SUSPICIOUS_TLDS = [".xyz", ".top", ".tk", ".ml", ".ga", ".cf", ".pw", ".buzz", ".click", ".info"];
+    const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "rb.gy", "is.gd", "cutt.ly"];
+
+    const AWARENESS_TABS = {
+      phishing: {
+        title: "How Phishing Works",
+        points: [
+          "Creates false urgency ('account suspended', 'claim prize today') to rush you into clicking.",
+          "Uses lookalike domains (e.g., br-icloud.com.br or misspelled bank links) to steal logins or OTPs.",
+          "Never enter passwords, PINs, or card details from an SMS or email link—type the official URL yourself."
+        ]
+      },
+      digital_arrest: {
+        title: "How Digital Arrest Scams Work",
+        points: [
+          "Scammers impersonate CBI, ED, Police, Customs, or TRAI claiming your Aadhaar or parcel is linked to a crime.",
+          "They demand you stay on a Skype/WhatsApp video call for 'digital interrogation' and transfer money to 'verify' innocence.",
+          "Reality check: Law enforcement never conducts arrests or demands money over video calls. Hang up and report at cybercrime.gov.in or dial 1930."
+        ]
+      },
+      malicious_apps: {
+        title: "How Malicious Applications Spread",
+        points: [
+          "Fraudsters send .apk files over WhatsApp/SMS disguised as bank KYC updates, courier trackers, or government apps.",
+          "Installing from 'Unknown Sources' or granting AnyDesk/TeamViewer screen-sharing lets attackers read OTPs and drain accounts.",
+          "Only install apps from official Play Store / App Store listings and never share screen-control codes with strangers."
+        ]
+      }
+    };
+
+    const QUIZ_ITEMS = [
+      {
+        id: "q1",
+        prompt: "A caller on Skype wearing a police uniform says your Aadhaar is in a money-laundering case and asks you to stay on video until you transfer a 'security deposit'.",
+        answer: "scam",
+        explanation: "Classic Digital Arrest scam. Police never conduct arrests or demand deposits over video calls."
+      },
+      {
+        id: "q2",
+        prompt: "An SMS says 'Your electricity will be cut tonight. Install ElectricityBill_Update.apk from bit.ly/pay-now to verify.'",
+        answer: "scam",
+        explanation: "Malicious Application + Phishing trap. Utility providers never ask you to sideload .apk files."
+      },
+      {
+        id: "q3",
+        prompt: "Your teammate texts: 'Hey, I shared the project slides on Google Drive—let me know if you can open them before 5 PM.'",
+        answer: "safe",
+        explanation: "Normal conversation with no urgency traps, suspicious links, or credential requests."
+      }
+    ];
+
+    const quizAnswers = {};
+    const scanHistory = [];
+    let currentRoute = "home";
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function navigateTo(route) {
+      currentRoute = route;
+      document.querySelectorAll(".page-view").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `page-${route}`);
+      });
+      document.querySelectorAll(".nav-link").forEach(btn => {
+        if (!btn.dataset.route) return;
+        const active = btn.dataset.route === route;
+        if (btn.closest("nav") || btn.closest("#mobileMenu")) {
+          btn.className = btn.closest("#mobileMenu")
+            ? `nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium cursor-pointer ${active ? "bg-indigo-600 text-white" : "text-slate-300 hover:bg-slate-800"}`
+            : `nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition cursor-pointer ${active ? "bg-slate-800 text-white" : "text-slate-300 hover:text-white hover:bg-slate-800/60"}`;
+        }
+      });
+      document.getElementById("mobileMenu").classList.add("hidden");
+      try { window.location.hash = `#/${route}`; } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function extractUrls(text) {
+      const matches = text.match(/(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+(?:\/[^\s]*)?/gi);
+      return matches ? matches.map(u => u.toLowerCase().replace(/^https?:\/\//, "").replace(/\/+$/, "")) : [];
+    }
+
+    function checkDataset(rawText) {
+      const normalized = rawText.trim().toLowerCase();
+      const normNoProto = normalized.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+      const urls = extractUrls(rawText);
+
+      for (const entry of DATASET.danger_urls) {
+        const u = entry.u.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+        if (normNoProto === u || urls.includes(u) || (u.length > 8 && normNoProto.includes(u))) {
+          const scoreMap = { malware: 92, phishing: 86, defacement: 78 };
+          return {
+            matched: true,
+            tier: "Danger",
+            score: scoreMap[entry.t] || 82,
+            source: "Dataset Match",
+            category: entry.t === "malware" ? "Malicious Application / Malware URL" : "Phishing / Malicious URL",
+            reasons: [`Exact/known match found in malicious URL dataset (labeled: ${entry.t}).`],
+            highlights: [entry.u]
+          };
+        }
+      }
+
+      for (const spamText of DATASET.spam_samples) {
+        const sLower = spamText.toLowerCase();
+        if (normalized === sLower || (normalized.length > 20 && sLower.includes(normalized)) || (sLower.length > 20 && normalized.includes(sLower))) {
+          return {
+            matched: true,
+            tier: "Danger",
+            score: 84,
+            source: "Dataset Match",
+            category: "Phishing / SMS Spam",
+            reasons: ["Message matches known spam/phishing record in spam.csv dataset."],
+            highlights: []
+          };
+        }
+      }
+
+      for (const safeUrl of DATASET.safe_urls) {
+        const s = safeUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+        if (normNoProto === s || urls.includes(s)) {
+          return {
+            matched: true,
+            tier: "Safe",
+            score: 2,
+            source: "Dataset Match",
+            category: "Benign / Verified Safe",
+            reasons: ["URL matches a benign record in the dataset."],
+            highlights: []
+          };
+        }
+      }
+
+      for (const hamText of DATASET.ham_samples) {
+        if (normalized === hamText.toLowerCase()) {
+          return {
+            matched: true,
+            tier: "Safe",
+            score: 0,
+            source: "Dataset Match",
+            category: "Benign / Safe Message",
+            reasons: ["Message matches a safe (ham) record in spam.csv."],
+            highlights: []
+          };
+        }
+      }
+
+      return { matched: false };
+    }
+
+    function runAlgorithm(rawText) {
+      const lower = rawText.toLowerCase();
+      const urls = extractUrls(rawText);
+      const reasons = [];
+      const highlights = [];
+
+      const daHits = [];
+      DIGITAL_ARREST_KEYWORDS.forEach(kw => {
+        const rx = new RegExp("\\b" + escapeRegExp(kw) + "\\b", "i");
+        if (rx.test(lower)) {
+          daHits.push(kw);
+          highlights.push(kw);
+        }
+      });
+
+      const appHits = [];
+      MALICIOUS_APP_KEYWORDS.forEach(kw => {
+        const pat = /^[a-z0-9]/i.test(kw) ? "\\b" + escapeRegExp(kw) + "\\b" : escapeRegExp(kw);
+        if (new RegExp(pat, "i").test(lower)) {
+          appHits.push(kw);
+          highlights.push(kw);
+        }
+      });
+
+      const phishHits = [];
+      PHISHING_KEYWORDS.forEach(kw => {
+        const regex = new RegExp("\\b" + escapeRegExp(kw) + "\\b", "i");
+        if (regex.test(lower)) {
+          phishHits.push(kw);
+          highlights.push(kw);
+        }
+      });
+
+      let urlRiskPoints = 0;
+      if (/\b\d{1,3}(?:\.\d{1,3}){3}\b/.test(lower)) {
+        urlRiskPoints += 30;
+        reasons.push("Contains a raw IP address instead of a standard domain name.");
+      }
+      if (lower.includes("@") && urls.length > 0) {
+        urlRiskPoints += 25;
+        reasons.push("Contains '@' symbol inside a URL (common credential/redirect trick).");
+      }
+      if (SUSPICIOUS_TLDS.some(tld => lower.includes(tld))) {
+        urlRiskPoints += 25;
+        reasons.push("Uses a high-risk top-level domain (e.g., .xyz, .top, .tk, .info).");
+      }
+      if (SHORTENERS.some(sh => lower.includes(sh))) {
+        urlRiskPoints += 20;
+        reasons.push("Uses a URL shortener that hides the final destination.");
+      }
+      if (urls.some(u => (u.match(/-/g) || []).length >= 2 || (u.match(/\./g) || []).length >= 3)) {
+        urlRiskPoints += 15;
+        reasons.push("URL has excessive hyphens or nested subdomains.");
+      }
+
+      if (daHits.length > 0) reasons.push(`Digital arrest indicators detected: ${daHits.slice(0, 5).join(", ")}.`);
+      if (appHits.length > 0) reasons.push(`Malicious application / sideloading indicators detected: ${appHits.slice(0, 5).join(", ")}.`);
+      if (phishHits.length > 0) reasons.push(`Phishing/spam keywords matched: ${phishHits.slice(0, 6).join(", ")}.`);
+
+      const totalPoints = (daHits.length * 30) + (appHits.length * 28) + (phishHits.length * 14) + urlRiskPoints;
+
+      let tier, score, category;
+      if (daHits.length >= 2 || appHits.length >= 2 || (daHits.length >= 1 && phishHits.length >= 1) || (appHits.length >= 1 && urls.length >= 1) || totalPoints >= 55) {
+        tier = "Danger";
+        score = Math.min(99, Math.max(80, 75 + Math.round(totalPoints / 4)));
+        category = daHits.length > 0 ? "Digital Arrest Scam" : appHits.length > 0 ? "Malicious Application Threat" : "Phishing / High-Risk Scam";
+      } else if (totalPoints >= 18 || daHits.length === 1 || appHits.length === 1 || phishHits.length >= 2 || urlRiskPoints >= 20) {
+        tier = "Intermediate";
+        score = Math.min(79, Math.max(60, 58 + Math.round(totalPoints / 2.5)));
+        category = daHits.length ? "Possible Digital Arrest / Impersonation" : appHits.length ? "Suspicious App Prompt" : "Suspicious / Potential Phishing";
+      } else {
+        tier = "Safe";
+        score = totalPoints > 0 ? Math.min(5, Math.max(1, Math.round(totalPoints / 4))) : 0;
+        category = "Benign / Low Risk";
+        if (reasons.length === 0) {
+          reasons.push("No deceptive URL patterns, phishing keywords, or scam indicators were detected.");
+        }
+      }
+
+      return { matched: false, tier, score, source: "Algorithmic Analysis", category, reasons, highlights };
+    }
+
+    function highlightText(rawText, highlights) {
+      let safe = escapeHtml(rawText);
+      const unique = [...new Set(highlights.filter(Boolean))].sort((a, b) => b.length - a.length);
+      for (const term of unique) {
+        const pat = /^[a-z0-9]/i.test(term) ? "\\b" + escapeRegExp(term) + "\\b" : escapeRegExp(term);
+        const rx = new RegExp("(" + pat + ")", "gi");
+        safe = safe.replace(rx, '<mark class="hl-danger">$1</mark>');
+      }
+      return safe;
+    }
+
+    function getSafetyAdvice(result) {
+      if (result.tier === "Safe") {
+        return {
+          boxClass: "bg-emerald-50/70 border-emerald-200",
+          titleClass: "text-emerald-900",
+          textClass: "text-emerald-800",
+          text: "No immediate threats were found. As a standard habit, still avoid sharing OTPs or passwords with anyone."
+        };
+      }
+      if (result.category.includes("Digital Arrest")) {
+        return {
+          boxClass: "bg-rose-50 border-rose-200",
+          titleClass: "text-rose-900",
+          textClass: "text-rose-800",
+          text: "Do NOT join any video call or transfer money. Police, CBI, and courts never conduct 'digital arrests' online. Disconnect immediately and report on cybercrime.gov.in or call 1930."
+        };
+      }
+      if (result.category.includes("Malicious App")) {
+        return {
+          boxClass: "bg-rose-50 border-rose-200",
+          titleClass: "text-rose-900",
+          textClass: "text-rose-800",
+          text: "Do NOT download .apk files or install remote-access tools like AnyDesk/TeamViewer from links. Only update banking or courier apps through the official Play Store or App Store."
+        };
+      }
+      if (result.tier === "Danger") {
+        return {
+          boxClass: "bg-rose-50 border-rose-200",
+          titleClass: "text-rose-900",
+          textClass: "text-rose-800",
+          text: "Do NOT click this link or reply with personal/financial details. Delete the message and verify directly via the organization's official website or helpline."
+        };
+      }
+      return {
+        boxClass: "bg-amber-50 border-amber-200",
+        titleClass: "text-amber-900",
+        textClass: "text-amber-800",
+        text: "Proceed with caution. Verify the sender's identity independently through an official channel before clicking any links or sharing information."
+      };
+    }
+
+    function renderResult(rawText, result) {
+      const arc = document.getElementById("gaugeArc");
+      const totalLen = 251.33;
+      const offset = totalLen - (totalLen * (result.score / 100));
+      arc.style.strokeDashoffset = offset.toFixed(2);
+
+      let strokeColor = "#10b981";
+      let badgeClasses = "bg-emerald-100 text-emerald-800";
+      if (result.tier === "Danger") {
+        strokeColor = "#e11d48";
+        badgeClasses = "bg-rose-100 text-rose-800";
+      } else if (result.tier === "Intermediate") {
+        strokeColor = "#d97706";
+        badgeClasses = "bg-amber-100 text-amber-800";
+      }
+      arc.style.stroke = strokeColor;
+
+      document.getElementById("scoreValue").textContent = result.score;
+      const tierBadge = document.getElementById("tierBadge");
+      tierBadge.textContent = result.tier;
+      tierBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${badgeClasses}`;
+
+      document.getElementById("sourceBadge").textContent = result.source;
+      document.getElementById("categoryLabel").textContent = `Category: ${result.category}`;
+      document.getElementById("ruleSummaryChip").textContent = `${result.reasons.length} indicator${result.reasons.length === 1 ? "" : "s"}`;
+
+      document.getElementById("highlightedPreview").innerHTML = highlightText(rawText, result.highlights || []);
+
+      const reasonsList = document.getElementById("reasonsList");
+      reasonsList.innerHTML = "";
+      result.reasons.forEach(r => {
+        const li = document.createElement("li");
+        li.className = "flex items-start gap-2";
+        li.innerHTML = `<span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${result.tier === "Danger" ? "bg-rose-500" : result.tier === "Intermediate" ? "bg-amber-500" : "bg-emerald-500"}"></span><span>${escapeHtml(r)}</span>`;
+        reasonsList.appendChild(li);
+      });
+
+      const advice = getSafetyAdvice(result);
+      const safetyBox = document.getElementById("safetyBox");
+      safetyBox.className = `rounded-xl p-4 border ${advice.boxClass}`;
+      document.getElementById("safetyTitle").className = `text-sm font-bold ${advice.titleClass}`;
+      const safetyText = document.getElementById("safetyText");
+      safetyText.className = `text-xs sm:text-sm mt-1 leading-relaxed ${advice.textClass}`;
+      safetyText.textContent = advice.text;
+    }
+
+    function syncReportsAndHistory() {
+      document.getElementById("historyCount").textContent = `${scanHistory.length} scan${scanHistory.length === 1 ? "" : "s"}`;
+      document.getElementById("statTotal").textContent = scanHistory.length;
+      document.getElementById("statDanger").textContent = scanHistory.filter(i => i.result.tier === "Danger").length;
+      document.getElementById("statIntermediate").textContent = scanHistory.filter(i => i.result.tier === "Intermediate").length;
+      document.getElementById("statSafe").textContent = scanHistory.filter(i => i.result.tier === "Safe").length;
+
+      const list = document.getElementById("historyList");
+      const fullList = document.getElementById("fullReportList");
+      list.innerHTML = "";
+      fullList.innerHTML = "";
+
+      if (scanHistory.length === 0) {
+        list.innerHTML = '<p class="text-slate-400">Your scanned items will appear here.</p>';
+        fullList.innerHTML = '<p class="text-slate-400">No scans recorded yet.</p>';
+        return;
+      }
+
+      scanHistory.slice(0, 6).forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-center justify-between gap-2 cursor-pointer";
+        const pillColor = item.result.tier === "Danger" ? "bg-rose-100 text-rose-700" : item.result.tier === "Intermediate" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700";
+        btn.innerHTML = `<span class="truncate text-slate-700 font-medium">${escapeHtml(item.text)}</span><span class="shrink-0 px-2 py-0.5 rounded-full font-bold ${pillColor}">${item.result.score}</span>`;
+        btn.addEventListener("click", () => {
+          document.getElementById("scanInput").value = item.text;
+          renderResult(item.text, item.result);
+        });
+        list.appendChild(btn);
+      });
+
+      scanHistory.forEach(item => {
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = "w-full text-left p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex flex-wrap items-center justify-between gap-2 cursor-pointer";
+        const pillColor = item.result.tier === "Danger" ? "bg-rose-100 text-rose-700" : item.result.tier === "Intermediate" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700";
+        row.innerHTML = `<span class="truncate max-w-xl font-medium text-slate-800">${escapeHtml(item.text)}</span>` +
+          `<span class="flex items-center gap-2 shrink-0"><span class="text-slate-500">${escapeHtml(item.result.source)}</span><span class="px-2.5 py-0.5 rounded-full font-bold ${pillColor}">${item.result.tier} (${item.result.score})</span></span>`;
+        row.addEventListener("click", () => {
+          document.getElementById("scanInput").value = item.text;
+          renderResult(item.text, item.result);
+          navigateTo("scanner");
+        });
+        fullList.appendChild(row);
+      });
+    }
+
+    function addToHistory(rawText, result) {
+      scanHistory.unshift({ text: rawText, result });
+      if (scanHistory.length > 20) scanHistory.pop();
+      syncReportsAndHistory();
+    }
+
+    function analyze() {
+      const inputEl = document.getElementById("scanInput");
+      const valMsg = document.getElementById("validationMsg");
+      const text = inputEl.value.trim();
+      if (!text) {
+        valMsg.classList.remove("hidden");
+        return;
+      }
+      valMsg.classList.add("hidden");
+      const ds = checkDataset(text);
+      const result = ds.matched ? ds : runAlgorithm(text);
+      renderResult(text, result);
+      addToHistory(text, result);
+    }
+
+    function renderTab(tabKey) {
+      const data = AWARENESS_TABS[tabKey];
+      const container = document.getElementById("tabContent");
+      container.innerHTML = `<h3 class="font-bold text-slate-900">${escapeHtml(data.title)}</h3>` +
+        `<ul class="list-disc pl-5 space-y-1.5 text-slate-700">${data.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabKey;
+        btn.className = active
+          ? "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer"
+          : "tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      let correctCount = 0;
+      QUIZ_ITEMS.forEach((q, idx) => {
+        const chosen = quizAnswers[q.id];
+        if (chosen === q.answer) correctCount++;
+
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5";
+        card.innerHTML = `<p class="text-sm font-medium text-slate-800">${idx + 1}. ${escapeHtml(q.prompt)}</p>` +
+          `<div class="flex flex-wrap items-center gap-2">` +
+          `<button type="button" data-qid="${q.id}" data-choice="scam" class="quiz-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${chosen === "scam" ? "bg-rose-600 text-white border-rose-600" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"}">Scam</button>` +
+          `<button type="button" data-qid="${q.id}" data-choice="safe" class="quiz-btn px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${chosen === "safe" ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100"}">Safe</button>` +
+          `</div>` +
+          (chosen ? `<p class="text-xs font-medium ${chosen === q.answer ? "text-emerald-700" : "text-rose-700"}">${chosen === q.answer ? "Correct!" : "Watch out:"} ${escapeHtml(q.explanation)}</p>` : "");
+        container.appendChild(card);
+      });
+      document.getElementById("quizScore").textContent = `Score: ${correctCount} / ${QUIZ_ITEMS.length}`;
+      container.querySelectorAll(".quiz-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          quizAnswers[btn.dataset.qid] = btn.dataset.choice;
+          renderQuiz();
+        });
+      });
+    }
+
+    // Event bindings
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.route) navigateTo(btn.dataset.route);
+      });
+    });
+
+    document.querySelectorAll(".jump-sample-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sampleJump;
+        document.getElementById("scanInput").value = SAMPLES[key];
+        navigateTo("scanner");
+        analyze();
+      });
+    });
+
+    document.getElementById("analyzeBtn").addEventListener("click", analyze);
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.getElementById("scanInput").value = "";
+      document.getElementById("validationMsg").classList.add("hidden");
+    });
+
+    document.querySelectorAll(".sample-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sample;
+        document.getElementById("scanInput").value = SAMPLES[key];
+        analyze();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => renderTab(btn.dataset.tab));
+    });
+
+    // Initialize state
+    renderTab("phishing");
+    renderQuiz();
+    document.getElementById("scanInput").value = SAMPLES.digital_arrest;
+    analyze();
+    navigateTo("home");
+  </script>
+</body>
+</html>
